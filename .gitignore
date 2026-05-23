@@ -1,0 +1,35 @@
+# Vitis workspaces generated from the project
+sdk/
+sdk_1/
+
+# Vivado generated output
+.Xil/
+**/*.cache/
+**/*.gen/
+**/*.hw/
+**/*.ip_user_files/
+**/*.runs/
+**/*.sim/
+*.jou
+*.log
+*.str
+*.wdb
+*.pb
+
+# Vitis/CMake build output
+**/build/
+**/.cache/
+**/_ide/
+**/compile_commands.json
+*.elf
+*.elf.size
+*.o
+*.obj
+*.d
+*.a
+
+# Editor/OS noise
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
