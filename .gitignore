@@ -1,35 +1,37 @@
-# Vitis workspaces generated from the project
-sdk/
-sdk_1/
-
-# Vivado generated output
+# Vivado generated files (rebuilt from .xpr + .srcs)
+*.cache/
+*.gen/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
 .Xil/
-**/*.cache/
-**/*.gen/
-**/*.hw/
-**/*.ip_user_files/
-**/*.runs/
-**/*.sim/
 *.jou
 *.log
 *.str
 *.wdb
 *.pb
+*.backup.*
 
-# Vitis/CMake build output
-**/build/
-**/.cache/
-**/_ide/
-**/compile_commands.json
-*.elf
-*.elf.size
+# Vitis workspace, platform and build output (rebuilt from the .xsa)
+_ide/
+.rigel_lopper/
+.vitisWorkspace.json
+platform_hw/
+*_platform/
+build/
+export/
+logs/
+compile_commands.json
+.clangd
 *.o
-*.obj
 *.d
-*.a
+*.elf
+*.bin
+*.pdi
+*.bit
 
-# Editor/OS noise
-.vscode/
-.idea/
+# OS / editor
+.DS_Store
 Thumbs.db
-Desktop.ini
+.vscode/

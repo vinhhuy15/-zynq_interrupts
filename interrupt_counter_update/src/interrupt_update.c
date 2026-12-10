@@ -70,16 +70,16 @@ int main()
         return XST_FAILURE;
     XGpio_SetDataDirection(&Gpio_Buttons, BUTTON_CHANNEL, 0xFF);
 
-    // 3. Khởi tạo và cấu hình khối AXI Timer (MỚI) [cite: 925]
+    // 3. Khởi tạo và cấu hình khối AXI Timer (MỚI)
     status = XTmrCtr_Initialize(&TimerInstance, TIMER_DEVICE_ID);
     if (status != XST_SUCCESS)
     {
         xil_printf("Loi: Khoi tao Timer that bai!\r\n");
         return XST_FAILURE;
     }
-    // Thiết lập tùy chọn: Cho phép ngắt (INT) + Tự động nạp lại giá trị (AUTO_RELOAD) + Đếm lùi (DOWN_COUNT) [cite: 927]
+    // Thiết lập tùy chọn: Cho phép ngắt (INT) + Tự động nạp lại giá trị (AUTO_RELOAD) + Đếm lùi (DOWN_COUNT)
     XTmrCtr_SetOptions(&TimerInstance, 0, XTC_INT_MODE_OPTION | XTC_AUTO_RELOAD_OPTION | XTC_DOWN_COUNT_OPTION);
-    XTmrCtr_SetResetValue(&TimerInstance, 0, RESET_VALUE); // Nạp giá trị bắt đầu đếm [cite: 927]
+    XTmrCtr_SetResetValue(&TimerInstance, 0, RESET_VALUE); // Nạp giá trị bắt đầu đếm
 
     // 4. Thiết lập hệ thống ngắt chung (GIC)
     status = InterruptSystemSetup(&INTCInst);
@@ -90,14 +90,14 @@ int main()
     XGpio_InterruptEnable(&Gpio_Buttons, BUTTON_CHANNEL);
     XGpio_InterruptGlobalEnable(&Gpio_Buttons);
 
-    // 6. Cho phép khối Timer bắt đầu kích hoạt chạy đếm (MỚI) [cite: 925]
+    // 6. Cho phép khối Timer bắt đầu kích hoạt chạy đếm (MỚI)
     XTmrCtr_Start(&TimerInstance, 0);
 
     xil_printf("He thong 2D Da san sang! Tu dong tang LED sau 3 lan Timer tran.\r\n");
 
     while (1)
     {
-        // Vòng lặp vô tận đứng đợi ngắt từ Nút bấm hoặc Timer tác động [cite: 934]
+        // Vòng lặp vô tận đứng đợi ngắt từ Nút bấm hoặc Timer tác động
     }
 
     return XST_SUCCESS;
@@ -177,7 +177,7 @@ void TMR_Intr_Handler(void *InstancePtr)
             if (counter > 255)
                 counter = 0;
 
-            XGpio_DiscreteWrite(&Gpio_Leds, LED_CHANNEL, counter); // Cập nhật ra LED [cite: 924]
+            XGpio_DiscreteWrite(&Gpio_Leds, LED_CHANNEL, counter); // Cập nhật ra LED
             xil_printf("[TIMER INT] Tran du 3 lan! Tu dong tang Counter: %d\r\n", counter);
 
             timer_ticks = 0; // Reset lại bộ đếm số lần tràn
